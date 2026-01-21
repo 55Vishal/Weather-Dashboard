@@ -1,8 +1,3 @@
-"""
-Weather Dashboard Application
-A comprehensive command-line weather application with API integration.
-"""
-
 import sys
 import time
 from pathlib import Path
@@ -41,23 +36,19 @@ class WeatherDashboard:
             sys.exit(1)
 
     def run(self):
-        """Main application loop"""
         self.display.clear_screen()
         self.display.display_header()
 
-        # Load initial weather data
         self.refresh_weather()
         self.display_weather()
 
         while True:
             try:
-                # Get user command
                 command = self.display.prompt_input("Enter command (type 'help' for options): ")
 
                 if not command:
                     continue
 
-                # Process command
                 if command.lower() == 'quit':
                     self.display.display_success("Goodbye!")
                     break
@@ -97,7 +88,6 @@ class WeatherDashboard:
         else:
             self.current_weather = None
 
-        # Get forecast
         forecast_data = self.weather_api.get_forecast(self.current_city)
         if forecast_data:
             self.forecast = self.parser.parse_forecast(forecast_data, self.units)
@@ -143,7 +133,6 @@ class WeatherDashboard:
         """Search for a city and update current location"""
         self.display.display_loading(f"Searching for '{city_query}'...")
 
-        # Try to get weather for the city
         weather_data = self.weather_api.get_current_weather(city_query)
 
         if weather_data:
